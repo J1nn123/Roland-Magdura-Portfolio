@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="grid">
+    <section class="card photo">
+      <img id="photo" alt="My photo">
+      <span id="initial"></span>
+    </section>
+
+    <section class="card intro">
+      <p class="label">Hello 👋</p>
+      <h1>I'm <span data-name></span>.</h1>
+      <p class="big" id="headline"></p>
+      <div class="row" id="links"></div>
+    </section>
+
+    <section class="card status">
+      <p class="label">Status</p>
+      <p><i id="dot"></i> <span id="status"></span></p>
+    </section>
+
+    <section class="card clock">
+      <p class="label" id="day"></p>
+      <p class="time" id="time"></p>
+    </section>
+
+    <button class="card theme" id="themeBtn">◐ Switch theme</button>
+
+    <section class="card projects">
+      <p class="label">My work</p>
+      <div class="row" id="filters"></div>
+      <div id="projectList"></div>
+    </section>
+
+    <section class="card about">
+      <p class="label">About</p>
+      <p id="about"></p>
+    </section>
+
+    <section class="card tools">
+      <p class="label">Tools I use</p>
+      <div class="row" id="tools"></div>
+    </section>
+
+    <a class="card contact" id="contact">
+      <p class="label">Say hi</p>
+      <p class="big">Let's work together ↗</p>
+    </a>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

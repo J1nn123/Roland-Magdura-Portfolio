@@ -1,0 +1,39 @@
+/* Colors: change these */
+:root { --bg:#0b0d0c; --card:#171a19; --text:#f1f4f2; --muted:#8f9994; --line:#2a302d; --accent:#3ecf8e; }
+:root[data-theme="light"] { --bg:#eef1ef; --card:#fff; --text:#151917; --muted:#616b66; --line:#d8dedb; --accent:#127a4b; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:ui-monospace, "Cascadia Code", Consolas, monospace; min-height:100vh; padding:16px; display:grid; place-items:center; }
+.grid { width:100%; max-width:1100px; display:grid; gap:10px; grid-template-columns:repeat(4, 1fr);
+  grid-template-areas:
+    "photo intro intro status"
+    "photo intro intro clock"
+    "projects projects about theme"
+    "projects projects tools contact"; }
+.card { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:20px; padding:20px; text-decoration:none; font:inherit; text-align:left; min-width:0; }
+.photo { grid-area:photo; padding:0; overflow:hidden; position:relative; min-height:300px; display:grid; place-items:center; }
+.photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#initial { font-size:6rem; color:var(--accent); }
+.intro { grid-area:intro; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
+.status { grid-area:status; } .clock { grid-area:clock; } .theme { grid-area:theme; cursor:pointer; }
+.projects { grid-area:projects; } .about { grid-area:about; } .tools { grid-area:tools; } .contact { grid-area:contact; }
+h1 { font-size:2.4rem; }
+.label { color:var(--muted); font-size:.8rem; margin-bottom:10px; text-transform:uppercase; }
+.big { font-size:1.15rem; line-height:1.5; }
+.time { font-size:2rem; }
+.row { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { border:1px solid var(--line); border-radius:99px; padding:4px 12px; font:inherit; font-size:.8rem; color:var(--text); background:none; text-decoration:none; }
+button.chip { cursor:pointer; }
+.chip.active { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+#dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+#dot.busy { background:#e5a13a; }
+.project { border-top:1px solid var(--line); padding:12px 0 0; margin-top:12px; }
+.project p { color:var(--muted); font-size:.85rem; line-height:1.5; }
+.project a { color:var(--accent); }
+.card:is(a, button):hover { border-color:var(--accent); }
+
+@media (max-width:800px) {
+  .grid { grid-template-columns:1fr 1fr;
+    grid-template-areas:"photo photo" "intro intro" "status clock" "projects projects" "about about" "tools tools" "theme contact"; }
+  .photo { min-height:380px; }
+}
