@@ -12,17 +12,24 @@ const CONFIG = {
     { label: "LinkedIn", icon: "linkedin-plain", url: "https://linkedin.com/in/your-username" },
     { label: "Facebook", icon: "facebook-plain", url: "https://facebook.com/your-username" }
   ],
+  location: "",                // e.g. "Manolo Fortich, Bukidnon" shows a map
+  // Empty lists are hidden on the site
+  organizations: [],
+  awards: [],
+  education: [{ title: "Northern Bukidnon State College", subtitle: "Institute for Computer Studies", date: "" }],
+  experience: [],
+  voluntary: [],
   // icon names come from https://devicon.dev (leave "" for none)
   tools: [
-    { name: "HTML", icon: "html5-plain" },
-    { name: "CSS", icon: "css3-plain" },
-    { name: "JavaScript", icon: "javascript-plain" },
-    { name: "PHP", icon: "php-plain" },
-    { name: "MySQL", icon: "mysql-original" },
-    { name: "Tailwind", icon: "tailwindcss-original" },
-    { name: "TypeScript", icon: "typescript-plain" },
-    { name: "Ionic", icon: "ionic-original" },
-    { name: "ESP32", icon: "" }
+    { name: "HTML", group: "Web", icon: "html5-plain" },
+    { name: "CSS", group: "Web", icon: "css3-plain" },
+    { name: "JavaScript", group: "Web", icon: "javascript-plain" },
+    { name: "PHP", group: "Web", icon: "php-plain" },
+    { name: "MySQL", group: "Web", icon: "mysql-original" },
+    { name: "Tailwind", group: "Web", icon: "tailwindcss-original" },
+    { name: "TypeScript", group: "Mobile", icon: "typescript-plain" },
+    { name: "Ionic", group: "Mobile", icon: "ionic-original" },
+    { name: "ESP32", group: "IoT", icon: "" }
   ],
   projects: [
     { title: "AmmoniSense", type: "IoT", desc: "Web-based ammonia monitoring for piggeries.", url: "" },
