@@ -12,10 +12,6 @@
       display: none !important;
     }
 
-    body {
-      display: block;
-    }
-
     .wrap {
       max-width: 760px;
       margin: 0 auto;
@@ -159,6 +155,7 @@
         <label for="headline">Headline</label><input id="headline">
         <label for="about">About</label><textarea id="about"></textarea>
         <label for="contactEmail">Contact email</label><input id="contactEmail" type="email">
+        <label for="location">Location (shows a map, optional)</label><input id="location">
         <label><input type="checkbox" id="available">Available for work</label>
       </section>
 
@@ -170,15 +167,45 @@
       </section>
 
       <section class="card">
-        <h2>Tools</h2>
+        <h2>Skills</h2>
         <div id="tools"></div>
-        <p style="margin-top:12px"><button class="chip" id="toolsAdd" type="button">+ Add tool</button></p>
+        <p style="margin-top:12px"><button class="chip" id="toolsAdd" type="button">+ Add skill</button></p>
       </section>
 
       <section class="card">
         <h2>Projects</h2>
         <div id="projects"></div>
         <p style="margin-top:12px"><button class="chip" id="projectsAdd" type="button">+ Add project</button></p>
+      </section>
+
+      <section class="card">
+        <h2>Organizations</h2>
+        <div id="organizations"></div>
+        <p style="margin-top:12px"><button class="chip" id="organizationsAdd" type="button">+ Add</button></p>
+      </section>
+
+      <section class="card">
+        <h2>Awards</h2>
+        <div id="awards"></div>
+        <p style="margin-top:12px"><button class="chip" id="awardsAdd" type="button">+ Add</button></p>
+      </section>
+
+      <section class="card">
+        <h2>Education</h2>
+        <div id="education"></div>
+        <p style="margin-top:12px"><button class="chip" id="educationAdd" type="button">+ Add</button></p>
+      </section>
+
+      <section class="card">
+        <h2>Experience</h2>
+        <div id="experience"></div>
+        <p style="margin-top:12px"><button class="chip" id="experienceAdd" type="button">+ Add</button></p>
+      </section>
+
+      <section class="card">
+        <h2>Voluntary work</h2>
+        <div id="voluntary"></div>
+        <p style="margin-top:12px"><button class="chip" id="voluntaryAdd" type="button">+ Add</button></p>
       </section>
 
       <div class="bar">

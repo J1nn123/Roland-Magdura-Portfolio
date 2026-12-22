@@ -18,6 +18,18 @@ function listEditor(key, fields, blank) {
     $(key).replaceChildren(...data[key].map((item, i) => {
       const row = el("div", { className: "item" });
       fields.forEach(([prop, label, kind]) => {
+        if (kind === "image") {
+          const preview = el("img", { className: "thumb", src: item[prop] || "", alt: "", hidden: !item[prop] });
+          const file = el("input", { type: "file", accept: "image/*", title: label });
+          file.onchange = async () => {
+            const url = await uploadImage(file.files[0], "project");
+            if (!url) return;
+            item[prop] = url;
+            draw();
+          };
+          row.append(el("label", { textContent: label }), preview, file);
+          return;
+        }
         const input = el(kind === "area" ? "textarea" : "input", { value: item[prop] || "", placeholder: label, title: label });
         input.oninput = () => { item[prop] = input.value; };
         row.append(input);
@@ -33,12 +45,14 @@ function listEditor(key, fields, blank) {
 }
 const drawLists = [
   listEditor("links", [["label", "Label"], ["icon", "Icon (e.g. github-original)"], ["url", "URL"]], { label: "", icon: "", url: "" }),
-  listEditor("tools", [["name", "Name"], ["icon", "Icon (e.g. html5-plain)"]], { name: "", icon: "" }),
-  listEditor("projects", [["title", "Title"], ["type", "Type (IoT, Web, Mobile...)"], ["desc", "Description", "area"], ["url", "URL (optional)"]], { title: "", type: "", desc: "", url: "" })
+  listEditor("tools", [["name", "Name"], ["group", "Group (Web, Mobile, IoT...)"], ["icon", "Icon (e.g. html5-plain)"]], { name: "", group: "", icon: "" }),
+  listEditor("projects", [["title", "Title"], ["type", "Type (IoT, Web, Mobile...)"], ["desc", "Description", "area"], ["url", "URL (optional)"], ["image", "Screenshot (optional)", "image"]], { title: "", type: "", desc: "", url: "", image: "" }),
+  ...["organizations", "awards", "education", "experience", "voluntary"].map(key =>
+    listEditor(key, [["title", "Title"], ["subtitle", "Organization / details"], ["date", "Date or years"]], { title: "", subtitle: "", date: "" }))
 ];
 
 // Simple fields
-const simple = { name: "name", headline: "headline", about: "about", contactEmail: "email", photoPosition: "photoPosition" };
+const simple = { name: "name", headline: "headline", about: "about", contactEmail: "email", location: "location", photoPosition: "photoPosition" };
 Object.entries(simple).forEach(([id, prop]) => { $(id).oninput = () => { data[prop] = $(id).value; }; });
 $("photoPosition").onchange = () => { data.photoPosition = $("photoPosition").value; };
 $("available").onchange = () => { data.available = $("available").checked; };
@@ -48,7 +62,7 @@ function fillForm() {
   if (!data.photoPosition) $("photoPosition").value = "center";
   $("available").checked = !!data.available;
   if (data.photo) $("preview").src = data.photo; else $("preview").removeAttribute("src");
-  data.links = data.links || []; data.tools = data.tools || []; data.projects = data.projects || [];
+  ["links", "tools", "projects", "organizations", "awards", "education", "experience", "voluntary"].forEach(k => { data[k] = data[k] || []; });
   drawLists.forEach(draw => draw());
 }
 
@@ -56,7 +70,8 @@ async function showEditor() {
   $("loginBox").hidden = true;
   $("editor").hidden = false;
   const { data: row, error } = await sb.from("site_content").select("data").eq("id", 1).maybeSingle();
-  if (error) say("Could not load saved data: " + error.message, true);
+  $("saveBtn").disabled = !!error;
+  if (error) say("Could not load saved data (reload before editing): " + error.message, true);
   data = { ...JSON.parse(JSON.stringify(CONFIG)), ...(row && row.data ? row.data : {}) };
   fillForm();
 }
@@ -74,28 +89,33 @@ $("password").onkeydown = e => { if (e.key === "Enter") $("loginBtn").click(); }
 $("logoutBtn").onclick = async () => { await sb.auth.signOut(); location.reload(); };
 if (sb) sb.auth.getSession().then(({ data: { session } }) => { if (session) showEditor(); });
 
-// Photo upload (resized to max 1200px, stored in the "portfolio" bucket)
-$("photoFile").onchange = async e => {
-  const file = e.target.files[0];
-  if (!file) return;
+// Image upload (resized to max 1600px, stored in the "portfolio" bucket)
+async function uploadImage(file, prefix) {
+  if (!file) return null;
   try {
-    say("Uploading photo...");
+    say("Uploading image...");
     const img = await createImageBitmap(file);
-    const scale = Math.min(1, 2000 / Math.max(img.width, img.height));
+    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
     const canvas = el("canvas", { width: Math.round(img.width * scale), height: Math.round(img.height * scale) });
     const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
-    const path = `photo-${Date.now()}.png`;
-    const { error } = await sb.storage.from("portfolio").upload(path, blob, { contentType: "image/png" });
+    const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.9));
+    const path = `${prefix}-${Date.now()}.jpg`;
+    const { error } = await sb.storage.from("portfolio").upload(path, blob, { contentType: "image/jpeg" });
     if (error) throw error;
-    data.photo = sb.storage.from("portfolio").getPublicUrl(path).data.publicUrl;
-    $("preview").src = data.photo;
-    say("Photo uploaded. Now click Save changes.");
+    say("Image uploaded. Now click Save changes.");
+    return sb.storage.from("portfolio").getPublicUrl(path).data.publicUrl;
   } catch (err) {
-    say("Photo upload failed: " + (err.message || err), true);
+    say("Image upload failed: " + (err.message || err), true);
+    return null;
   }
+}
+$("photoFile").onchange = async e => {
+  const url = await uploadImage(e.target.files[0], "photo");
+  if (url) { data.photo = url; $("preview").src = url; }
   e.target.value = "";
 };
 

@@ -8,52 +8,62 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="grid">
-    <section class="card photo">
-      <img id="photo" alt="My photo">
-      <span id="initial"></span>
+  <header><nav class="wrap" id="nav"><b data-name></b><button class="chip" id="themeBtn" type="button" aria-label="Switch theme">◐</button></nav></header>
+  <main class="wrap">
+    <div class="hero" id="home">
+      <div class="intro">
+        <p class="label"><i id="dot"></i> <span id="status"></span> · <span id="day"></span> <span id="time"></span></p>
+        <h1>Hi, I'm <span data-name></span>.</h1>
+        <p class="big" id="headline"></p>
+        <div class="row" id="links"></div>
+      </div>
+      <div class="avatar"><img id="photo" alt="My photo" hidden><span id="initial"></span></div>
+    </div>
+    <section id="about">
+      <h2>About Me</h2>
+      <p id="about-text"></p>
     </section>
-
-    <section class="card intro">
-      <p class="label">Hello 👋</p>
-      <h1>I'm <span data-name></span>.</h1>
-      <p class="big" id="headline"></p>
-      <div class="row" id="links"></div>
+    <section id="skills">
+      <h2>My Skills</h2>
+      <div class="cards" id="skillList"></div>
     </section>
-
-    <section class="card status">
-      <p class="label">Status</p>
-      <p><i id="dot"></i> <span id="status"></span></p>
+    <section id="organizations">
+      <h2>Organizations</h2>
+      <div class="cards" id="organizationList"></div>
     </section>
-
-    <section class="card clock">
-      <p class="label" id="day"></p>
-      <p class="time" id="time"></p>
+    <section id="awards">
+      <h2>Awards</h2>
+      <div class="cards" id="awardList"></div>
     </section>
-
-    <button class="card theme" id="themeBtn">◐ Switch theme</button>
-
-    <section class="card projects">
-      <p class="label">My work</p>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="cards" id="educationList"></div>
+    </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="cards" id="experienceList"></div>
+    </section>
+    <section id="voluntary">
+      <h2>Voluntary Work</h2>
+      <div class="cards" id="voluntaryList"></div>
+    </section>
+    <section id="projects">
+      <h2>My Portfolio</h2>
       <div class="row" id="filters"></div>
-      <div id="projectList"></div>
+      <div class="cards" id="projectList"></div>
     </section>
-
-    <section class="card about">
-      <p class="label">About</p>
-      <p id="about"></p>
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <form id="form">
+        <input name="name" placeholder="Name" aria-label="Name" required>
+        <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+        <textarea name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
+        <button class="chip active">Send</button>
+      </form>
+      <iframe id="map" title="Map" loading="lazy" hidden></iframe>
     </section>
-
-    <section class="card tools">
-      <p class="label">Tools I use</p>
-      <div class="row" id="tools"></div>
-    </section>
-
-    <a class="card contact" id="contact">
-      <p class="label">Say hi</p>
-      <p class="big">Let's work together ↗</p>
-    </a>
   </main>
+  <footer class="wrap" id="foot"></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="supabase-config.js"></script>
