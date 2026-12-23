@@ -1,72 +1,1217 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+  <style>
+    /* Colors: change these */
+    :root {
+      --bg: #f8d3bd;
+      --page: #faf7f2;
+      --card: #fff;
+      --text: #1d1a1a;
+      --muted: #6d625e;
+      --line: #eee3da;
+      --accent: #d9467a;
+      --grad: linear-gradient(100deg, #b65bd0, #fb5f7c 55%, #ff8a3d);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      background: linear-gradient(#f8c9b0, #faf3ee) fixed;
+      color: var(--text);
+      font-family: Manrope, system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--page);
+      border: 5px solid #fff9;
+      border-radius: 36px;
+      box-shadow: 0 30px 80px #a5533026;
+      min-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 32px;
+      border-radius: 31px 31px 0 0;
+      background: linear-gradient(110deg, #ff7d80, #ff9d82);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #1d1a1a;
+      color: #ff8a7a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .9rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background: #fff5;
+    }
+
+    nav a.active {
+      background: #fff;
+    }
+
+    .cta {
+      background: var(--grad);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 22px;
+      font: 700 .9rem Manrope, system-ui, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: inset 0 0 10px #fff6, 0 6px 16px #fb5f7c55;
+      white-space: nowrap;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .tab {
+      display: none;
+      padding: 40px 32px;
+      animation: in .35s ease;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    @keyframes in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    #home {
+      padding: 0;
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding-top: 20px;
+      overflow: hidden;
+      background: linear-gradient(170deg, #ff9d82 0%, #ffb37f 45%, #ffcf92 80%, var(--page) 100%);
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: #fff8;
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    #dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1f9d62;
+    }
+
+    #dot.busy {
+      background: #c97a10;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      font-weight: 700;
+      padding: 22px 20px 0;
+    }
+
+    h1>span {
+      display: block;
+    }
+
+    .soft {
+      color: #1d1a1a80;
+    }
+
+    .person {
+      position: relative;
+      width: min(520px, 90%);
+      height: 420px;
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      -webkit-mask-image: linear-gradient(#000 68%, transparent);
+      mask-image: linear-gradient(#000 68%, transparent);
+    }
+
+    .person img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom;
+    }
+
+    #initial {
+      font-size: 11rem;
+      font-weight: 800;
+      color: #fff;
+      align-self: center;
+    }
+
+    .under {
+      text-align: center;
+      padding: 28px 24px 40px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .under .row {
+      justify-content: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+
+    .under h2 {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .group {
+      margin-top: 30px;
+    }
+
+    .group:not(:has(.card)) {
+      display: none;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .cards {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .tab .card {
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .tab .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px #c2603a22;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .card a {
+      color: var(--accent);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card img.cert {
+      aspect-ratio: 4/3;
+      object-fit: contain;
+      background: var(--page);
+    }
+
+    .card .row {
+      margin-top: 12px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #filters {
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font: 500 .85rem Manrope, system-ui, sans-serif;
+      color: var(--text);
+      background: #fff;
+      text-decoration: none;
+    }
+
+    button.chip,
+    a.chip {
+      cursor: pointer;
+    }
+
+    .card a.chip {
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--grad);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .tool {
+      position: relative;
+      cursor: help;
+    }
+
+    .tool:hover,
+    .tool:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    #tip {
+      position: fixed;
+      z-index: 10;
+      max-width: 230px;
+      background: #1d1a1a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: .8rem;
+      line-height: 1.45;
+      pointer-events: none;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    form .cta {
+      justify-self: start;
+    }
+
+    #map {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 22px;
+      margin-top: 22px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    footer a {
+      color: var(--muted);
+    }
+
+    .thumb {
+      width: 160px;
+      border-radius: 10px;
+    }
+
+    @media (max-width:760px) {
+      body {
+        padding: 6px;
+      }
+
+      header {
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+      }
+
+      .tab {
+        padding: 28px 16px;
+      }
+
+      .person {
+        height: 320px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== Admin page ===== */
+    body.admin {
+
+      input,
+      textarea {
+        background: var(--page);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        display: grid;
+        gap: 12px;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      label {
+        display: block;
+        color: var(--muted);
+        font-size: .8rem;
+        margin: 12px 0 4px;
+        text-transform: uppercase;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        font: inherit;
+        font-size: .9rem;
+      }
+
+      input[type="checkbox"] {
+        width: auto;
+        margin-right: 8px;
+      }
+
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+
+      .item {
+        display: grid;
+        gap: 6px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+
+      .danger {
+        color: #e5604a;
+        justify-self: start;
+        cursor: pointer;
+      }
+
+      .bar {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px 20px;
+      }
+
+      #msg {
+        flex: 1;
+        font-size: .9rem;
+      }
+
+      #msg.err {
+        color: #e5604a;
+      }
+
+      #preview {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .hint {
+        color: var(--muted);
+        font-size: .8rem;
+        margin-top: 6px;
+        line-height: 1.5;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+    }
+
+    .hero {
+      min-height: 640px;
+      height: calc(100vh - 140px);
+      max-height: 780px;
+      padding: 0;
+    }
+
+    .hero .pill {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    h1.behind {
+      position: absolute;
+      top: 36%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      padding: 0;
+      z-index: 1;
+      font-size: clamp(2.2rem, 7.6vw, 6.4rem);
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .person {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(640px, 100%);
+      height: 88%;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      font-weight: 700;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .edit {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9;
+    }
+
+    @media (max-width:760px) {
+      .hero {
+        min-height: 480px;
+        height: 70vh;
+      }
+
+      h1.behind {
+        font-size: 8vw;
+        top: 30%;
+      }
+
+      .person {
+        height: 78%;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header><nav class="wrap" id="nav"><b data-name></b><button class="chip" id="themeBtn" type="button" aria-label="Switch theme">◐</button></nav></header>
-  <main class="wrap">
-    <div class="hero" id="home">
-      <div class="intro">
-        <p class="label"><i id="dot"></i> <span id="status"></span> · <span id="day"></span> <span id="time"></span></p>
-        <h1>Hi, I'm <span data-name></span>.</h1>
-        <p class="big" id="headline"></p>
-        <div class="row" id="links"></div>
-      </div>
-      <div class="avatar"><img id="photo" alt="My photo" hidden><span id="initial"></span></div>
+  <template id="siteView">
+    <div class="shell">
+      <header>
+        <a class="brand" href="#home"><span class="mark" id="mark"></span><b data-name></b></a>
+        <nav id="nav">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Toolkit</a><a
+            href="#projects">Projects</a><a href="#certificates">Certificates</a>
+        </nav>
+        <a class="cta" href="#contact">Get In Touch</a>
+      </header>
+      <main>
+        <section class="tab" id="home">
+          <div class="hero">
+            <p class="pill"><i id="dot"></i><span id="status"></span></p>
+            <h1 class="behind"><span class="soft">Hi, I'm <span data-name></span></span><span id="bigText"></span></h1>
+            <div class="person"><img id="photo" alt="My photo" hidden><span id="initial"></span></div>
+          </div>
+          <div class="under">
+            <p class="tagline" id="headline"></p>
+            <h2>My toolkit</h2>
+            <div class="row" id="homeTools"></div>
+            <div class="row" id="links"></div>
+          </div>
+        </section>
+        <section class="tab" id="about">
+          <h2>About Me</h2>
+          <p class="lead" id="about-text"></p>
+          <div class="group">
+            <h3>Education</h3>
+            <div class="cards" id="educationList"></div>
+          </div>
+          <div class="group">
+            <h3>Experience</h3>
+            <div class="cards" id="experienceList"></div>
+          </div>
+          <div class="group">
+            <h3>Organizations</h3>
+            <div class="cards" id="organizationList"></div>
+          </div>
+          <div class="group">
+            <h3>Voluntary Work</h3>
+            <div class="cards" id="voluntaryList"></div>
+          </div>
+        </section>
+        <section class="tab" id="skills">
+          <h2>Toolkit</h2>
+          <p class="lead">Hover or tap a tool to see how I use it.</p>
+          <div class="cards" id="skillList"></div>
+        </section>
+        <section class="tab" id="projects">
+          <h2>Projects</h2>
+          <div class="row" id="filters"></div>
+          <div class="cards" id="projectList"></div>
+        </section>
+        <section class="tab" id="certificates">
+          <h2>Certificates &amp; Awards</h2>
+          <p class="lead" id="noCerts">Certificates will appear here soon.</p>
+          <div class="group">
+            <h3>Certificates</h3>
+            <div class="cards" id="certificateList"></div>
+          </div>
+          <div class="group">
+            <h3>Awards</h3>
+            <div class="cards" id="awardList"></div>
+          </div>
+        </section>
+        <section class="tab" id="contact">
+          <h2>Get In Touch</h2>
+          <form id="form">
+            <input name="name" placeholder="Name" aria-label="Name" required>
+            <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+            <textarea name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
+            <button class="cta">Send message</button>
+          </form>
+          <iframe id="map" title="Map" loading="lazy" hidden></iframe>
+        </section>
+      </main>
+      <footer><span id="foot"></span></footer>
     </div>
-    <section id="about">
-      <h2>About Me</h2>
-      <p id="about-text"></p>
-    </section>
-    <section id="skills">
-      <h2>My Skills</h2>
-      <div class="cards" id="skillList"></div>
-    </section>
-    <section id="organizations">
-      <h2>Organizations</h2>
-      <div class="cards" id="organizationList"></div>
-    </section>
-    <section id="awards">
-      <h2>Awards</h2>
-      <div class="cards" id="awardList"></div>
-    </section>
-    <section id="education">
-      <h2>Education</h2>
-      <div class="cards" id="educationList"></div>
-    </section>
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="cards" id="experienceList"></div>
-    </section>
-    <section id="voluntary">
-      <h2>Voluntary Work</h2>
-      <div class="cards" id="voluntaryList"></div>
-    </section>
-    <section id="projects">
-      <h2>My Portfolio</h2>
-      <div class="row" id="filters"></div>
-      <div class="cards" id="projectList"></div>
-    </section>
-    <section id="contact">
-      <h2>Get in Touch</h2>
-      <form id="form">
-        <input name="name" placeholder="Name" aria-label="Name" required>
-        <input name="email" type="email" placeholder="Email" aria-label="Email" required>
-        <textarea name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
-        <button class="chip active">Send</button>
-      </form>
-      <iframe id="map" title="Map" loading="lazy" hidden></iframe>
-    </section>
-  </main>
-  <footer class="wrap" id="foot"></footer>
+
+  </template>
+  <template id="adminView">
+    <div class="wrap">
+
+      <section class="card" id="loginBox">
+        <h2>Admin login</h2>
+        <p class="hint" id="setupMsg" hidden>Open this file and paste your publishable key first.</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password">
+        <p style="margin-top:16px"><button class="chip active" id="loginBtn" type="button">Log in</button></p>
+        <p class="hint" id="loginMsg"></p>
+      </section>
+
+      <div id="editor" class="wrap" hidden>
+        <div class="top">
+          <h2 style="margin:0">Edit portfolio</h2>
+          <span><a class="chip" href="#" target="_blank">View site ↗</a> <button class="chip" id="logoutBtn"
+              type="button">Log out</button></span>
+        </div>
+
+        <section class="card">
+          <h2>Photo</h2>
+          <img id="preview" alt="">
+          <input id="photoFile" type="file" accept="image/*">
+          <select id="photoPosition" hidden>
+            <option>center</option>
+          </select>
+          <p class="hint">For the best look, use a photo with the background removed (transparent PNG). After choosing a
+            photo, wait for "Photo uploaded", then click Save changes.</p>
+        </section>
+
+        <section class="card">
+          <h2>Basics</h2>
+          <label for="name">Name</label><input id="name">
+          <label for="bigText">Big text behind photo (keep it short)</label><input id="bigText">
+          <label for="headline">Headline</label><input id="headline">
+          <label for="about">About</label><textarea id="about"></textarea>
+          <label for="contactEmail">Contact email</label><input id="contactEmail" type="email">
+          <label for="location">Location (shows a map, optional)</label><input id="location">
+          <label><input type="checkbox" id="available">Available for work</label>
+        </section>
+
+        <section class="card">
+          <h2>Links</h2>
+          <div id="links"></div>
+          <p style="margin-top:12px"><button class="chip" id="linksAdd" type="button">+ Add link</button></p>
+          <p class="hint">Icon names come from devicon.dev, like github-original. Leave empty for none.</p>
+        </section>
+
+        <section class="card">
+          <h2>Skills</h2>
+          <div id="tools"></div>
+          <p style="margin-top:12px"><button class="chip" id="toolsAdd" type="button">+ Add skill</button></p>
+        </section>
+
+        <section class="card">
+          <h2>Projects</h2>
+          <div id="projects"></div>
+          <p style="margin-top:12px"><button class="chip" id="projectsAdd" type="button">+ Add project</button></p>
+        </section>
+
+        <section class="card">
+          <h2>Organizations</h2>
+          <div id="organizations"></div>
+          <p style="margin-top:12px"><button class="chip" id="organizationsAdd" type="button">+ Add</button></p>
+        </section>
+
+        <section class="card">
+          <h2>Awards</h2>
+          <div id="awards"></div>
+          <p style="margin-top:12px"><button class="chip" id="awardsAdd" type="button">+ Add</button></p>
+        </section>
+
+        <section class="card">
+          <h2>Education</h2>
+          <div id="education"></div>
+          <p style="margin-top:12px"><button class="chip" id="educationAdd" type="button">+ Add</button></p>
+        </section>
+
+        <section class="card">
+          <h2>Experience</h2>
+          <div id="experience"></div>
+          <p style="margin-top:12px"><button class="chip" id="experienceAdd" type="button">+ Add</button></p>
+        </section>
+
+        <section class="card">
+          <h2>Voluntary work</h2>
+          <div id="voluntary"></div>
+          <p style="margin-top:12px"><button class="chip" id="voluntaryAdd" type="button">+ Add</button></p>
+        </section>
+
+        <section class="card">
+          <h2>Certificates</h2>
+          <div id="certificates"></div>
+          <p style="margin-top:12px"><button class="chip" id="certificatesAdd" type="button">+ Add certificate</button>
+          </p>
+        </section>
+
+        <div class="bar">
+          <span id="msg"></span>
+          <button class="chip active" id="saveBtn" type="button">Save changes</button>
+        </div>
+      </div>
+
+    </div>
+
+  </template>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js"></script>
-  <script src="supabase-config.js"></script>
-  <script src="script.js"></script>
+  <script>
+    // EDIT EVERYTHING HERE, then save and refresh.
+    const CONFIG = {
+      name: "Jin",
+      bigText: "IoT & Web Developer",   // large text behind your photo (keep it short)
+      headline: "I build IoT systems, web apps and mobile apps.",
+      photo: "photo.jpg",          // put your picture in this folder with this name
+      photoPosition: "center",     // "top", "center" or "bottom" to frame your face
+      available: true,             // false shows "Busy"
+      about: "Student at Northern Bukidnon State College, Institute for Computer Studies.",
+      email: "you@example.com",
+      links: [
+        { label: "GitHub", icon: "github-original", url: "https://github.com/your-username" },
+        { label: "LinkedIn", icon: "linkedin-plain", url: "https://linkedin.com/in/your-username" },
+        { label: "Facebook", icon: "facebook-plain", url: "https://facebook.com/your-username" }
+      ],
+      location: "",                // e.g. "Manolo Fortich, Bukidnon" shows a map
+      // Empty lists are hidden on the site
+      organizations: [],
+      awards: [],
+      certificates: [],
+      education: [{ title: "Northern Bukidnon State College", subtitle: "Institute for Computer Studies", date: "" }],
+      experience: [],
+      voluntary: [],
+      // icon names come from https://devicon.dev (leave "" for none)
+      tools: [
+        { name: "HTML", group: "Web", icon: "html5-plain" },
+        { name: "CSS", group: "Web", icon: "css3-plain" },
+        { name: "JavaScript", group: "Web", icon: "javascript-plain" },
+        { name: "PHP", group: "Web", icon: "php-plain" },
+        { name: "MySQL", group: "Web", icon: "mysql-original" },
+        { name: "Tailwind", group: "Web", icon: "tailwindcss-original" },
+        { name: "TypeScript", group: "Mobile", icon: "typescript-plain" },
+        { name: "Ionic", group: "Mobile", icon: "ionic-original" },
+        { name: "ESP32", group: "IoT", icon: "" }
+      ],
+      projects: [
+        { title: "AmmoniSense", type: "IoT", desc: "Web-based ammonia monitoring for piggeries.", url: "" },
+        { title: "BLE Device Simulator", type: "Mobile", desc: "Broadcasts NH₃, temperature and humidity over BLE for testing.", url: "" },
+        { title: "Store Inventory System", type: "Web", desc: "Sales, purchases, inventory and reports in PHP and MySQL.", url: "" }
+      ]
+    };
+
+    const SUPABASE_URL = "https://veuhhysjhlflkvmoclbb.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_getcsUvEwRjtqnMXgDNF1Q_ebYR6sl6";
+
+    // Open the admin by adding #admin to the end of the address
+    const isAdmin = location.hash === "#admin";
+    document.body.classList.toggle("admin", isAdmin);
+    document.body.append(document.getElementById(isAdmin ? "adminView" : "siteView").content.cloneNode(true));
+    addEventListener("hashchange", () => { if ((location.hash === "#admin") !== isAdmin) location.reload(); });
+
+    function runSite() {
+      const $ = id => document.getElementById(id);
+      const withIcon = (el, icon) => {
+        if (icon) {
+          const i = document.createElement("i");
+          i.className = `devicon-${icon}`;
+          el.prepend(i, " ");
+        }
+        return el;
+      };
+      const make = (tag, text, cls) => {
+        const el = document.createElement(tag);
+        if (text) el.textContent = text;
+        if (cls) el.className = cls;
+        return el;
+      };
+
+      // Get content from Supabase; fall back to config.js if it isn't set up or fails
+      async function loadContent() {
+        if (typeof SUPABASE_KEY === "string" && SUPABASE_KEY && !SUPABASE_KEY.includes("paste")) {
+          try {
+            const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            const { data, error } = await sb.from("site_content").select("data").eq("id", 1).maybeSingle();
+            if (!error && data && data.data) return { ...CONFIG, ...data.data };
+          } catch (e) { console.warn("Supabase unavailable, using config.js", e); }
+        }
+        return CONFIG;
+      }
+
+      function render(C) {
+        document.title = `${C.name} | Portfolio`;
+        document.querySelectorAll("[data-name]").forEach(n => n.textContent = C.name);
+        $("mark").textContent = (C.name || "?")[0];
+        $("headline").textContent = C.headline;
+        $("bigText").textContent = C.bigText || "";
+        $("about-text").textContent = C.about;
+        $("status").textContent = C.available ? "Available" : "Busy";
+        $("dot").classList.toggle("busy", !C.available);
+
+        // Photo (shows your initial until there is one)
+        $("initial").textContent = (C.name || "?")[0];
+        $("photo").onload = () => { $("photo").hidden = false; $("initial").hidden = true; };
+        $("photo").onerror = () => { $("photo").hidden = true; $("initial").hidden = false; };
+        $("photo").style.objectPosition = C.photoPosition || "center";
+        if (C.photo) $("photo").src = C.photo; else $("photo").hidden = true;
+
+        $("links").replaceChildren(...(C.links || []).map(l => {
+          const a = make("a", `${l.label} ↗`, "chip");
+          a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+          return withIcon(a, l.icon);
+        }));
+        // Toolkit with hover descriptions
+        const about = {
+          HTML: "Structure of my web pages.", CSS: "Styling and responsive layouts.", JavaScript: "Makes pages interactive.",
+          PHP: "Server side of my web systems.", MySQL: "Database for my web systems.", Tailwind: "Utility classes for fast styling.",
+          TypeScript: "Typed JavaScript for my apps.", Ionic: "Builds mobile apps with web tech.", ESP32: "Microcontroller for my IoT devices."
+        };
+        const tip = make("div");
+        tip.id = "tip"; tip.hidden = true;
+        document.body.append(tip);
+        const toolChip = t => {
+          const chip = withIcon(make("span", t.name, "chip tool"), t.icon);
+          const text = t.desc || about[t.name];
+          if (!text) return chip;
+          chip.tabIndex = 0;
+          const show = () => {
+            tip.textContent = text;
+            tip.hidden = false;
+            const r = chip.getBoundingClientRect();
+            tip.style.left = `${Math.max(8, Math.min(r.left, innerWidth - tip.offsetWidth - 8))}px`;
+            tip.style.top = `${r.top > tip.offsetHeight + 12 ? r.top - tip.offsetHeight - 8 : r.bottom + 8}px`;
+          };
+          const hide = () => { tip.hidden = true; };
+          chip.onmouseenter = chip.onfocus = chip.onclick = show;
+          chip.onmouseleave = chip.onblur = hide;
+          addEventListener("scroll", hide);
+          return chip;
+        };
+        const groups = {};
+        (C.tools || []).forEach(t => (groups[t.group || "Tools"] ||= []).push(t));
+        $("skillList").replaceChildren(...Object.entries(groups).map(([name, list]) => {
+          const box = make("div", "", "card");
+          const row = make("div", "", "row");
+          row.append(...list.map(toolChip));
+          box.append(make("h3", name), row);
+          return box;
+        }));
+        $("homeTools").replaceChildren(...(C.tools || []).map(toolChip));
+
+        // Certificates
+        $("certificateList").replaceChildren(...(C.certificates || []).map(c => {
+          const box = make("div", "", "card");
+          const link = (href, node) => {
+            const a = make("a");
+            a.href = href; a.target = "_blank"; a.rel = "noopener";
+            a.append(node);
+            return a;
+          };
+          if (c.image) {
+            const img = make("img", "", "cert");
+            img.src = c.image; img.alt = c.title; img.loading = "lazy";
+            box.append(link(c.image, img));
+          }
+          box.append(make("h3", c.title));
+          if (c.subtitle) box.append(make("p", c.subtitle));
+          if (c.date) box.append(make("p", c.date));
+          if (c.url) box.append(link(/^https?:\/\//i.test(c.url) ? c.url : `https://${c.url}`, "Verify ↗"));
+          return box;
+        }));
+
+        // Organizations, awards, education, experience, voluntary work
+        ["organization", "award", "education", "experience", "voluntary"].forEach(id => {
+          const key = id === "organization" || id === "award" ? id + "s" : id;
+          $(id + "List").replaceChildren(...(C[key] || []).map(item => {
+            const box = make("div", "", "card");
+            box.append(make("h3", item.title));
+            if (item.subtitle) box.append(make("p", item.subtitle));
+            if (item.date) box.append(make("p", item.date));
+            return box;
+          }));
+        });
+
+        const projects = C.projects || [];
+        function showProjects(type) {
+          $("projectList").replaceChildren(...projects
+            .filter(p => type === "All" || p.type === type)
+            .map(p => {
+              const box = make("div", "", "card");
+              if (p.image) {
+                const img = make("img");
+                img.src = p.image; img.alt = p.title; img.loading = "lazy";
+                box.append(img);
+              }
+              box.append(make("h3", p.title), make("p", p.desc));
+              const row = make("div", "", "row");
+              [[p.live, "Live demo ↗"], [p.url, "Code ↗"]].forEach(([url, label]) => {
+                if (!url) return;
+                const a = make("a", label, "chip");
+                a.href = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+                a.target = "_blank"; a.rel = "noopener";
+                row.append(a);
+              });
+              box.append(row);
+              return box;
+            }));
+        }
+        $("filters").replaceChildren(...["All", ...new Set(projects.map(p => p.type))].map((type, i) => {
+          const b = make("button", type, i ? "chip" : "chip active");
+          b.onclick = () => {
+            $("filters").querySelector(".active").classList.remove("active");
+            b.classList.add("active");
+            showProjects(type);
+          };
+          return b;
+        }));
+        showProjects("All");
+
+        // Map, footer, and menu (empty sections are hidden)
+        if (C.location) {
+          $("map").src = `https://maps.google.com/maps?q=${encodeURIComponent(C.location)}&output=embed`;
+          $("map").hidden = false;
+        }
+        $("foot").textContent = `© ${new Date().getFullYear()} ${C.name}`;
+        $("noCerts").hidden = !!((C.certificates || []).length || (C.awards || []).length);
+
+        // Tabs: the menu shows one page at a time
+        const showTab = () => {
+          const id = location.hash.slice(1);
+          const tab = [...document.querySelectorAll(".tab")].find(t => t.id === id) || $("home");
+          document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+          document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.hash === `#${tab.id}`));
+          $("tip").hidden = true;
+          scrollTo(0, 0);
+        };
+        addEventListener("hashchange", showTab);
+        showTab();
+
+        // Contact form opens the visitor's email app
+        $("form").onsubmit = e => {
+          e.preventDefault();
+          const f = new FormData(e.target);
+          location.href = `mailto:${C.email}?subject=${encodeURIComponent("Portfolio message from " + f.get("name"))}`
+            + `&body=${encodeURIComponent(f.get("message") + "\n\nReply to: " + f.get("email"))}`;
+        };
+      }
+
+      loadContent().then(render);
+
+      // Only shows in a browser where the owner is logged in
+      if (typeof supabase !== "undefined") {
+        supabase.createClient(SUPABASE_URL, SUPABASE_KEY).auth.getSession().then(({ data: { session } }) => {
+          if (!session) return;
+          const edit = make("a", "✎ Edit portfolio", "cta edit");
+          edit.href = "#admin";
+          document.body.append(edit);
+        });
+      }
+
+    }
+
+    function runAdmin() {
+      document.title = "Admin | Portfolio";
+      try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch (e) { }
+      const $ = id => document.getElementById(id);
+      const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+      const keyReady = typeof SUPABASE_KEY === "string" && SUPABASE_KEY && !SUPABASE_KEY.includes("paste");
+      if (!keyReady) $("setupMsg").hidden = false;
+      const sb = keyReady ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+      let data = JSON.parse(JSON.stringify(CONFIG));
+
+      function say(text, isError) {
+        $("msg").textContent = text;
+        $("msg").className = isError ? "err" : "";
+      }
+
+      // Repeating rows (links, tools, projects)
+      function listEditor(key, fields, blank) {
+        const draw = () => {
+          $(key).replaceChildren(...data[key].map((item, i) => {
+            const row = el("div", { className: "item" });
+            fields.forEach(([prop, label, kind]) => {
+              if (kind === "image") {
+                const preview = el("img", { className: "thumb", src: item[prop] || "", alt: "", hidden: !item[prop] });
+                const file = el("input", { type: "file", accept: "image/*", title: label });
+                file.onchange = async () => {
+                  const url = await uploadImage(file.files[0], "project");
+                  if (!url) return;
+                  item[prop] = url;
+                  draw();
+                };
+                row.append(el("label", { textContent: label }), preview, file);
+                return;
+              }
+              const input = el(kind === "area" ? "textarea" : "input", { value: item[prop] || "", placeholder: label, title: label });
+              input.oninput = () => { item[prop] = input.value; };
+              row.append(input);
+            });
+            const del = el("button", { type: "button", className: "chip danger", textContent: "Remove" });
+            del.onclick = () => { data[key].splice(i, 1); draw(); };
+            row.append(del);
+            return row;
+          }));
+        };
+        $(key + "Add").onclick = () => { data[key].push({ ...blank }); draw(); };
+        return draw;
+      }
+      const drawLists = [
+        listEditor("links", [["label", "Label"], ["icon", "Icon (e.g. github-original)"], ["url", "URL"]], { label: "", icon: "", url: "" }),
+        listEditor("tools", [["name", "Name"], ["group", "Group (Web, Mobile, IoT...)"], ["icon", "Icon (e.g. html5-plain)"], ["desc", "Hover description"]], { name: "", group: "", icon: "", desc: "" }),
+        listEditor("projects", [["title", "Title"], ["type", "Type (IoT, Web, Mobile...)"], ["desc", "Description", "area"], ["live", "Deployment link (https://...)"], ["url", "Code / GitHub link (optional)"], ["image", "Screenshot (optional)", "image"]], { title: "", type: "", desc: "", live: "", url: "", image: "" }),
+        listEditor("certificates", [["title", "Title"], ["subtitle", "Issued by"], ["date", "Date"], ["url", "Verification link (optional)"], ["image", "Certificate picture", "image"]], { title: "", subtitle: "", date: "", url: "", image: "" }),
+        ...["organizations", "awards", "education", "experience", "voluntary"].map(key =>
+          listEditor(key, [["title", "Title"], ["subtitle", "Organization / details"], ["date", "Date or years"]], { title: "", subtitle: "", date: "" }))
+      ];
+
+      // Simple fields
+      const simple = { name: "name", headline: "headline", bigText: "bigText", about: "about", contactEmail: "email", location: "location", photoPosition: "photoPosition" };
+      Object.entries(simple).forEach(([id, prop]) => { $(id).oninput = () => { data[prop] = $(id).value; }; });
+      $("photoPosition").onchange = () => { data.photoPosition = $("photoPosition").value; };
+      $("available").onchange = () => { data.available = $("available").checked; };
+
+      function fillForm() {
+        Object.entries(simple).forEach(([id, prop]) => { $(id).value = data[prop] || ""; });
+        if (!data.photoPosition) $("photoPosition").value = "center";
+        $("available").checked = !!data.available;
+        if (data.photo) $("preview").src = data.photo; else $("preview").removeAttribute("src");
+        ["links", "tools", "projects", "organizations", "awards", "certificates", "education", "experience", "voluntary"].forEach(k => { data[k] = data[k] || []; });
+        drawLists.forEach(draw => draw());
+      }
+
+      async function showEditor() {
+        $("loginBox").hidden = true;
+        $("editor").hidden = false;
+        const { data: row, error } = await sb.from("site_content").select("data").eq("id", 1).maybeSingle();
+        $("saveBtn").disabled = !!error;
+        if (error) say("Could not load saved data (reload before editing): " + error.message, true);
+        data = { ...JSON.parse(JSON.stringify(CONFIG)), ...(row && row.data ? row.data : {}) };
+        fillForm();
+      }
+
+      // Login / logout
+      $("loginBtn").onclick = async () => {
+        if (!sb) return;
+        $("loginMsg").textContent = "Logging in...";
+        const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+        if (error) { $("loginMsg").textContent = "Login failed: " + error.message; return; }
+        $("loginMsg").textContent = "";
+        showEditor();
+      };
+      $("password").onkeydown = e => { if (e.key === "Enter") $("loginBtn").click(); };
+      $("logoutBtn").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+      if (sb) sb.auth.getSession().then(({ data: { session } }) => { if (session) showEditor(); });
+
+      // Image upload (resized to max 1600px, stored in the "portfolio" bucket)
+      async function uploadImage(file, prefix) {
+        if (!file) return null;
+        try {
+          say("Uploading image...");
+          const img = await createImageBitmap(file);
+          const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+          const canvas = el("canvas", { width: Math.round(img.width * scale), height: Math.round(img.height * scale) });
+          const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const blob = await new Promise(res => canvas.toBlob(res, "image/webp", 0.92));
+          const path = `${prefix}-${Date.now()}.${blob.type.split("/")[1]}`;
+          const { error } = await sb.storage.from("portfolio").upload(path, blob, { contentType: blob.type });
+          if (error) throw error;
+          say("Image uploaded. Now click Save changes.");
+          return sb.storage.from("portfolio").getPublicUrl(path).data.publicUrl;
+        } catch (err) {
+          say("Image upload failed: " + (err.message || err), true);
+          return null;
+        }
+      }
+      $("photoFile").onchange = async e => {
+        const url = await uploadImage(e.target.files[0], "photo");
+        if (url) { data.photo = url; $("preview").src = url; }
+        e.target.value = "";
+      };
+
+      // Save
+      $("saveBtn").onclick = async () => {
+        say("Saving...");
+        const { error } = await sb.from("site_content").upsert({ id: 1, data, updated_at: new Date().toISOString() });
+        if (error) say("Save failed: " + error.message, true);
+        else say("Saved ✓");
+      };
+
+    }
+
+    if (isAdmin) runAdmin(); else runSite();
+  </script>
 </body>
+
 </html>

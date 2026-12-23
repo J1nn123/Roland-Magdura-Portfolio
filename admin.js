@@ -45,8 +45,9 @@ function listEditor(key, fields, blank) {
 }
 const drawLists = [
   listEditor("links", [["label", "Label"], ["icon", "Icon (e.g. github-original)"], ["url", "URL"]], { label: "", icon: "", url: "" }),
-  listEditor("tools", [["name", "Name"], ["group", "Group (Web, Mobile, IoT...)"], ["icon", "Icon (e.g. html5-plain)"]], { name: "", group: "", icon: "" }),
-  listEditor("projects", [["title", "Title"], ["type", "Type (IoT, Web, Mobile...)"], ["desc", "Description", "area"], ["url", "URL (optional)"], ["image", "Screenshot (optional)", "image"]], { title: "", type: "", desc: "", url: "", image: "" }),
+  listEditor("tools", [["name", "Name"], ["group", "Group (Web, Mobile, IoT...)"], ["icon", "Icon (e.g. html5-plain)"], ["desc", "Hover description"]], { name: "", group: "", icon: "", desc: "" }),
+  listEditor("projects", [["title", "Title"], ["type", "Type (IoT, Web, Mobile...)"], ["desc", "Description", "area"], ["live", "Deployment link (https://...)"], ["url", "Code / GitHub link (optional)"], ["image", "Screenshot (optional)", "image"]], { title: "", type: "", desc: "", live: "", url: "", image: "" }),
+  listEditor("certificates", [["title", "Title"], ["subtitle", "Issued by"], ["date", "Date"], ["url", "Verification link (optional)"], ["image", "Certificate picture", "image"]], { title: "", subtitle: "", date: "", url: "", image: "" }),
   ...["organizations", "awards", "education", "experience", "voluntary"].map(key =>
     listEditor(key, [["title", "Title"], ["subtitle", "Organization / details"], ["date", "Date or years"]], { title: "", subtitle: "", date: "" }))
 ];
@@ -62,7 +63,7 @@ function fillForm() {
   if (!data.photoPosition) $("photoPosition").value = "center";
   $("available").checked = !!data.available;
   if (data.photo) $("preview").src = data.photo; else $("preview").removeAttribute("src");
-  ["links", "tools", "projects", "organizations", "awards", "education", "experience", "voluntary"].forEach(k => { data[k] = data[k] || []; });
+  ["links", "tools", "projects", "organizations", "awards", "certificates", "education", "experience", "voluntary"].forEach(k => { data[k] = data[k] || []; });
   drawLists.forEach(draw => draw());
 }
 
@@ -98,13 +99,11 @@ async function uploadImage(file, prefix) {
     const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
     const canvas = el("canvas", { width: Math.round(img.width * scale), height: Math.round(img.height * scale) });
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.9));
-    const path = `${prefix}-${Date.now()}.jpg`;
-    const { error } = await sb.storage.from("portfolio").upload(path, blob, { contentType: "image/jpeg" });
+    const blob = await new Promise(res => canvas.toBlob(res, "image/webp", 0.92));
+    const path = `${prefix}-${Date.now()}.${blob.type.split("/")[1]}`;
+    const { error } = await sb.storage.from("portfolio").upload(path, blob, { contentType: blob.type });
     if (error) throw error;
     say("Image uploaded. Now click Save changes.");
     return sb.storage.from("portfolio").getPublicUrl(path).data.publicUrl;

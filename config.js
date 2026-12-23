@@ -16,6 +16,7 @@ const CONFIG = {
   // Empty lists are hidden on the site
   organizations: [],
   awards: [],
+  certificates: [],
   education: [{ title: "Northern Bukidnon State College", subtitle: "Institute for Computer Studies", date: "" }],
   experience: [],
   voluntary: [],
