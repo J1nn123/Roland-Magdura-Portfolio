@@ -36,7 +36,7 @@
     textarea,
     select {
       width: 100%;
-      background: var(--bg);
+      background: var(--page);
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -140,13 +140,8 @@
         <h2>Photo</h2>
         <img id="preview" alt="">
         <input id="photoFile" type="file" accept="image/*">
-        <label for="photoPosition">Photo framing</label>
-        <select id="photoPosition">
-          <option>top</option>
-          <option>center</option>
-          <option>bottom</option>
-        </select>
-        <p class="hint">After choosing a photo, wait for "Photo uploaded", then click Save changes.</p>
+        <select id="photoPosition" hidden><option>center</option></select>
+        <p class="hint">For the best look, use a photo with the background removed (transparent PNG). After choosing a photo, wait for "Photo uploaded", then click Save changes.</p>
       </section>
 
       <section class="card">
@@ -206,6 +201,12 @@
         <h2>Voluntary work</h2>
         <div id="voluntary"></div>
         <p style="margin-top:12px"><button class="chip" id="voluntaryAdd" type="button">+ Add</button></p>
+      </section>
+
+      <section class="card">
+        <h2>Certificates</h2>
+        <div id="certificates"></div>
+        <p style="margin-top:12px"><button class="chip" id="certificatesAdd" type="button">+ Add certificate</button></p>
       </section>
 
       <div class="bar">
