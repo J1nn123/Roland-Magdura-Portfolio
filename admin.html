@@ -6,116 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Admin | Portfolio</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Inter+Tight:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
-  <style>
-    [hidden] {
-      display: none !important;
-    }
-
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    h2 {
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      color: var(--muted);
-      font-size: .8rem;
-      margin: 12px 0 4px;
-      text-transform: uppercase;
-    }
-
-    input,
-    textarea,
-    select {
-      width: 100%;
-      background: var(--page);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      font: inherit;
-      font-size: .9rem;
-    }
-
-    input[type="checkbox"] {
-      width: auto;
-      margin-right: 8px;
-    }
-
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    .item {
-      display: grid;
-      gap: 6px;
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      margin-top: 12px;
-    }
-
-    .danger {
-      color: #e5604a;
-      justify-self: start;
-      cursor: pointer;
-    }
-
-    .bar {
-      position: sticky;
-      bottom: 0;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 12px 20px;
-    }
-
-    #msg {
-      flex: 1;
-      font-size: .9rem;
-    }
-
-    #msg.err {
-      color: #e5604a;
-    }
-
-    #preview {
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .hint {
-      color: var(--muted);
-      font-size: .8rem;
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-  </style>
 </head>
 
-<body>
+<body class="admin">
   <div class="wrap">
 
     <section class="card" id="loginBox">
@@ -140,8 +36,11 @@
         <h2>Photo</h2>
         <img id="preview" alt="">
         <input id="photoFile" type="file" accept="image/*">
-        <select id="photoPosition" hidden><option>center</option></select>
-        <p class="hint">For the best look, use a photo with the background removed (transparent PNG). After choosing a photo, wait for "Photo uploaded", then click Save changes.</p>
+        <select id="photoPosition" hidden>
+          <option>center</option>
+        </select>
+        <p class="hint">For the best look, use a photo with the background removed (transparent PNG). After choosing a
+          photo, wait for "Photo uploaded", then click Save changes.</p>
       </section>
 
       <section class="card">
@@ -206,7 +105,8 @@
       <section class="card">
         <h2>Certificates</h2>
         <div id="certificates"></div>
-        <p style="margin-top:12px"><button class="chip" id="certificatesAdd" type="button">+ Add certificate</button></p>
+        <p style="margin-top:12px"><button class="chip" id="certificatesAdd" type="button">+ Add certificate</button>
+        </p>
       </section>
 
       <div class="bar">
