@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Inter+Tight:wght@500;600;700&display=swap">
   <style>
     /* Colors: change these */
     :root {
@@ -33,7 +34,7 @@
     body {
       background: linear-gradient(#f8c9b0, #faf3ee) fixed;
       color: var(--text);
-      font-family: Manrope, system-ui, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
       padding: 16px;
@@ -110,7 +111,7 @@
       border: 0;
       border-radius: 12px;
       padding: 11px 22px;
-      font: 700 .9rem Manrope, system-ui, sans-serif;
+      font: 700 .9rem "Plus Jakarta Sans", system-ui, sans-serif;
       text-decoration: none;
       cursor: pointer;
       box-shadow: inset 0 0 10px #fff6, 0 6px 16px #fb5f7c55;
@@ -323,7 +324,7 @@
       border: 1px solid var(--line);
       border-radius: 99px;
       padding: 6px 16px;
-      font: 500 .85rem Manrope, system-ui, sans-serif;
+      font: 500 .85rem "Plus Jakarta Sans", system-ui, sans-serif;
       color: var(--text);
       background: #fff;
       text-decoration: none;
@@ -631,6 +632,106 @@
         height: 78%;
       }
     }
+
+    /* Big text behind the photo, opened in the middle so the face does not cover it (must stay last) */
+    h1.behind {
+      top: 36%;
+      left: 0;
+      transform: none;
+      width: 100%;
+      padding: 0 16px;
+      font-size: clamp(2rem, 5.8vw, 5.2rem);
+      line-height: 1.3;
+      --face: calc(clamp(640px, 100vh - 140px, 780px) * .43 + 16px);
+    }
+
+    h1.behind>span {
+      display: grid;
+      grid-template-columns: 1fr var(--face) 1fr;
+    }
+
+    h1.behind b {
+      font-weight: inherit;
+    }
+
+    h1.behind b:first-child {
+      grid-column: 1;
+      text-align: right;
+    }
+
+    h1.behind b:last-child {
+      grid-column: 3;
+      text-align: left;
+    }
+
+    @media (max-width:760px) {
+      .hero {
+        min-height: 520px;
+      }
+
+      h1.behind {
+        top: 64px;
+        font-size: 8vw;
+      }
+
+      h1.behind>span {
+        display: flex;
+        justify-content: center;
+        gap: .25em;
+      }
+
+      .person {
+        height: calc(100% - 150px);
+      }
+    }
+
+    /* Headline on the chest */
+    .hero .tagline {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      width: min(620px, calc(100% - 32px));
+      margin: 0;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width:760px) {
+      .hero .tagline {
+        bottom: 14px;
+        font-size: .9rem;
+        padding: 8px 12px;
+      }
+    }
+
+    /* Fonts and position */
+    h1,
+    h2,
+    h3,
+    .brand b {
+      font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+    }
+
+    h1,
+    h1.behind {
+      letter-spacing: -.045em;
+    }
+
+    @media (min-width:761px) {
+      h1.behind {
+        top: 40%;
+      }
+    }
+
+    @media (max-width:760px) {
+      .hero .tagline {
+        bottom: 4px;
+      }
+    }
   </style>
 </head>
 
@@ -649,11 +750,12 @@
         <section class="tab" id="home">
           <div class="hero">
             <p class="pill"><i id="dot"></i><span id="status"></span></p>
-            <h1 class="behind"><span class="soft">Hi, I'm <span data-name></span></span><span id="bigText"></span></h1>
+            <h1 class="behind"><span class="soft"><b>Hi, I'm</b><b data-name></b></span><span><b id="bigA"></b><b
+                  id="bigB"></b></span></h1>
             <div class="person"><img id="photo" alt="My photo" hidden><span id="initial"></span></div>
+            <p class="tagline" id="headline"></p>
           </div>
           <div class="under">
-            <p class="tagline" id="headline"></p>
             <h2>My toolkit</h2>
             <div class="row" id="homeTools"></div>
             <div class="row" id="links"></div>
@@ -911,7 +1013,11 @@
         document.querySelectorAll("[data-name]").forEach(n => n.textContent = C.name);
         $("mark").textContent = (C.name || "?")[0];
         $("headline").textContent = C.headline;
-        $("bigText").textContent = C.bigText || "";
+        const words = (C.bigText || "").split(" ");
+        let cut = 0;
+        while (cut < words.length - 1 && words.slice(0, cut + 1).join(" ").length <= (C.bigText || "").length * 0.6) cut++;
+        $("bigA").textContent = words.slice(0, cut).join(" ");
+        $("bigB").textContent = words.slice(cut).join(" ");
         $("about-text").textContent = C.about;
         $("status").textContent = C.available ? "Available" : "Busy";
         $("dot").classList.toggle("busy", !C.available);
